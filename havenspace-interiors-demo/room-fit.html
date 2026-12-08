@@ -1,1 +1,272 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24231f">
+  <title>Room-Fit Assessment | HavenSpace Interiors</title>
+  <meta name="description" content="Tell HavenSpace Interiors about your space and discover furniture options that fit your room and budget.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f4ee;
+      color: #292720;
+      line-height: 1.6;
+    }
+    header {
+      background: #24231f;
+      color: #fff;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    .brand { font-family: Georgia, serif; font-size: 23px; letter-spacing: 1px; }
+    header a { color: #e3c98c; text-decoration: none; font-size: 14px; }
+    .hero {
+      padding: 65px 20px;
+      text-align: center;
+      background: linear-gradient(120deg, #302e28, #514638);
+      color: white;
+    }
+    .hero p { color: #e7ddca; max-width: 580px; margin: 12px auto; }
+    .eyebrow { color: #d7bb7b; text-transform: uppercase; letter-spacing: 3px; font-size: 12px; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 400; }
+    h1 { font-size: clamp(32px, 6vw, 48px); margin: 12px 0; }
+    main { max-width: 780px; margin: 40px auto; padding: 0 18px; }
+    .intro { text-align: center; margin-bottom: 28px; }
+    .intro p { color: #716c60; }
+    form {
+      background: #fff;
+      padding: clamp(20px, 5vw, 42px);
+      border: 1px solid #e8e0d2;
+      border-radius: 8px;
+      box-shadow: 0 12px 35px #2927200d;
+    }
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      border-bottom: 1px solid #e8e0d2;
+      padding-bottom: 10px;
+      margin: 28px 0 18px;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .field { margin-bottom: 19px; }
+    label { display: block; font-weight: 600; margin-bottom: 7px; font-size: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d8d1c4;
+      border-radius: 5px;
+      background: #fdfcf9;
+      color: #292720;
+      font: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #b69a5d;
+      border-color: #b69a5d;
+    }
+    .hint { font-size: 12px; color: #817b70; margin-top: 5px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 5px;
+      background: #b69a5d;
+      color: #201e19;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #c9ad70; }
+    #preview {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      background: #f7f4ee;
+      border-left: 4px solid #b69a5d;
+      overflow-wrap: anywhere;
+    }
+    #preview h3 { font-family: Georgia, serif; margin-top: 0; }
+    .notice { font-size: 12px; color: #817b70; text-align: center; margin-top: 16px; }
+    footer {
+      text-align: center;
+      padding: 28px 15px;
+      background: #24231f;
+      color: #e8dfcf;
+      font-size: 13px;
+    }
+    @media(max-width: 560px) {
+      .two { grid-template-columns: 1fr; gap: 0; }
+      header { padding: 17px 5%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">HavenSpace Interiors</div>
+    <a href="index.html">← Back to Home</a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Designed around your space</div>
+    <h1>Let's Find Your Perfect Fit</h1>
+    <p>Tell us about your room, your style and your budget. We'll use your details to help identify suitable furniture options.</p>
+  </section>
+
+  <main>
+    <div class="intro">
+      <h2>Your Room-Fit Assessment</h2>
+      <p>Complete the details below. It takes just a few minutes.</p>
+    </div>
+
+    <form id="roomForm">
+      <div class="section-title">01. Your Details</div>
+
+      <div class="field">
+        <label for="name">Full name *</label>
+        <input id="name" name="name" required placeholder="Enter your name">
+      </div>
+
+      <div class="field">
+        <label for="phone">WhatsApp number *</label>
+        <input id="phone" name="phone" type="tel" required placeholder="e.g. 08012345678">
+      </div>
+
+      <div class="section-title">02. Your Space</div>
+
+      <div class="field">
+        <label for="room">Which room are you furnishing? *</label>
+        <select id="room" name="room" required>
+          <option value="">Select room type</option>
+          <option>Living room</option>
+          <option>Bedroom</option>
+          <option>Dining room</option>
+          <option>Home office</option>
+          <option>Entire home</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="length">Room length (feet)</label>
+          <input id="length" name="length" type="number" min="0" step="0.1" placeholder="e.g. 15">
+        </div>
+        <div class="field">
+          <label for="width">Room width (feet)</label>
+          <input id="width" name="width" type="number" min="0" step="0.1" placeholder="e.g. 12">
+        </div>
+      </div>
+      <p class="hint">Measurements are optional if you don't have them yet.</p>
+
+      <div class="section-title">03. Your Furniture Preferences</div>
+
+      <div class="field">
+        <label for="furniture">What furniture do you need? *</label>
+        <select id="furniture" name="furniture" required>
+          <option value="">Choose an option</option>
+          <option>Sofa or sectional</option>
+          <option>Bed and bedroom furniture</option>
+          <option>Dining table and chairs</option>
+          <option>Wardrobe or storage</option>
+          <option>TV console</option>
+          <option>Complete room furnishing</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="style">Preferred interior style</label>
+        <select id="style" name="style">
+          <option value="">Choose your preferred style</option>
+          <option>Modern luxury</option>
+          <option>Minimalist</option>
+          <option>Contemporary</option>
+          <option>Classic elegance</option>
+          <option>Scandinavian</option>
+          <option>Not sure — recommend a style</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="budget">Your estimated budget (₦) *</label>
+        <select id="budget" name="budget" required>
+          <option value="">Select your budget</option>
+          <option>Below ₦200,000</option>
+          <option>₦200,000 – ₦500,000</option>
+          <option>₦500,000 – ₦1,000,000</option>
+          <option>₦1,000,000 – ₦2,000,000</option>
+          <option>Above ₦2,000,000</option>
+          <option>Let's discuss my budget</option>
+        </select>
+      </div>
+
+      <div class="section-title">04. Additional Information</div>
+
+      <div class="field">
+        <label for="location">Your location</label>
+        <input id="location" name="location" placeholder="e.g. Abuja, Nigeria">
+      </div>
+
+      <div class="field">
+        <label for="notes">Tell us more about what you have in mind</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="Describe your room, preferred colours or any special requirements..."></textarea>
+      </div>
+
+      <button type="submit">Preview My Room-Fit Request</button>
+      <p class="notice">Demo form: previewing your request does not send or store your information yet.</p>
+
+      <div id="preview" aria-live="polite">
+        <h3>Your request preview</h3>
+        <div id="summary"></div>
+        <p class="hint">Your form is ready for the next setup step. No enquiry has been submitted yet.</p>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    HavenSpace Interiors · Thoughtful spaces. Beautiful living.
+  </footer>
+
+  <script>
+    document.getElementById("roomForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!this.reportValidity()) return;
+
+      const fields = [
+        ["Customer", "name"],
+        ["WhatsApp", "phone"],
+        ["Room type", "room"],
+        ["Length (feet)", "length"],
+        ["Width (feet)", "width"],
+        ["Furniture needed", "furniture"],
+        ["Preferred style", "style"],
+        ["Budget", "budget"],
+        ["Location", "location"],
+        ["Additional details", "notes"]
+      ];
+
+      const summary = fields.map(([label, id]) => {
+        const value = document.getElementById(id).value.trim() || "Not provided";
+        return "<p><strong>" + label + ":</strong> " +
+          value.replace(/[&<>"']/g, char => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;",
+            '"': "&quot;", "'": "&#39;"
+          })[char]) + "</p>";
+      }).join("");
+
+      document.getElementById("summary").innerHTML = summary;
+      document.getElementById("preview").style.display = "block";
+      document.getElementById("preview").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
+
