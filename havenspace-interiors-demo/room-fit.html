@@ -40,13 +40,22 @@
     main { max-width: 780px; margin: 40px auto; padding: 0 18px; }
     .intro { text-align: center; margin-bottom: 28px; }
     .intro p { color: #716c60; }
-    form {
+    .form-embed-card {
       background: #fff;
-      padding: clamp(20px, 5vw, 42px);
+      padding: 12px;
       border: 1px solid #e8e0d2;
       border-radius: 8px;
       box-shadow: 0 12px 35px #2927200d;
+      overflow: hidden;
     }
+    .google-form-frame {
+      display: block;
+      width: 100%;
+      min-height: 1500px;
+      border: 0;
+      background: #fff;
+    }
+    .form-embed-card a { color: #79602e; font-weight: 600; }
     .section-title {
       font-family: Georgia, serif;
       font-size: 22px;
@@ -125,109 +134,16 @@
       <p>Complete the details below. It takes just a few minutes.</p>
     </div>
 
-    <form id="roomForm">
-      <div class="section-title">01. Your Details</div>
-
-      <div class="field">
-        <label for="name">Full name *</label>
-        <input id="name" name="name" required placeholder="Enter your name">
-      </div>
-
-      <div class="field">
-        <label for="phone">WhatsApp number *</label>
-        <input id="phone" name="phone" type="tel" required placeholder="e.g. 08012345678">
-      </div>
-
-      <div class="section-title">02. Your Space</div>
-
-      <div class="field">
-        <label for="room">Which room are you furnishing? *</label>
-        <select id="room" name="room" required>
-          <option value="">Select room type</option>
-          <option>Living room</option>
-          <option>Bedroom</option>
-          <option>Dining room</option>
-          <option>Home office</option>
-          <option>Entire home</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="two">
-        <div class="field">
-          <label for="length">Room length (feet)</label>
-          <input id="length" name="length" type="number" min="0" step="0.1" placeholder="e.g. 15">
-        </div>
-        <div class="field">
-          <label for="width">Room width (feet)</label>
-          <input id="width" name="width" type="number" min="0" step="0.1" placeholder="e.g. 12">
-        </div>
-      </div>
-      <p class="hint">Measurements are optional if you don't have them yet.</p>
-
-      <div class="section-title">03. Your Furniture Preferences</div>
-
-      <div class="field">
-        <label for="furniture">What furniture do you need? *</label>
-        <select id="furniture" name="furniture" required>
-          <option value="">Choose an option</option>
-          <option>Sofa or sectional</option>
-          <option>Bed and bedroom furniture</option>
-          <option>Dining table and chairs</option>
-          <option>Wardrobe or storage</option>
-          <option>TV console</option>
-          <option>Complete room furnishing</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="style">Preferred interior style</label>
-        <select id="style" name="style">
-          <option value="">Choose your preferred style</option>
-          <option>Modern luxury</option>
-          <option>Minimalist</option>
-          <option>Contemporary</option>
-          <option>Classic elegance</option>
-          <option>Scandinavian</option>
-          <option>Not sure — recommend a style</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="budget">Your estimated budget (₦) *</label>
-        <select id="budget" name="budget" required>
-          <option value="">Select your budget</option>
-          <option>Below ₦200,000</option>
-          <option>₦200,000 – ₦500,000</option>
-          <option>₦500,000 – ₦1,000,000</option>
-          <option>₦1,000,000 – ₦2,000,000</option>
-          <option>Above ₦2,000,000</option>
-          <option>Let's discuss my budget</option>
-        </select>
-      </div>
-
-      <div class="section-title">04. Additional Information</div>
-
-      <div class="field">
-        <label for="location">Your location</label>
-        <input id="location" name="location" placeholder="e.g. Abuja, Nigeria">
-      </div>
-
-      <div class="field">
-        <label for="notes">Tell us more about what you have in mind</label>
-        <textarea id="notes" name="notes" rows="4" placeholder="Describe your room, preferred colours or any special requirements..."></textarea>
-      </div>
-
-      <button type="submit">Preview My Room-Fit Request</button>
-      <p class="notice">Demo form: previewing your request does not send or store your information yet.</p>
-
-      <div id="preview" aria-live="polite">
-        <h3>Your request preview</h3>
-        <div id="summary"></div>
-        <p class="hint">Your form is ready for the next setup step. No enquiry has been submitted yet.</p>
-      </div>
-    </form>
+    <section class="form-embed-card" aria-label="HavenSpace Room-Fit Enquiry Form">
+      <iframe
+        class="google-form-frame"
+        src="https://forms.gle/MSyeewcQhgiR56U79"
+        title="HavenSpace Interiors Room-Fit Enquiry"
+        loading="lazy">
+        Loading the enquiry form…
+      </iframe>
+      <p class="notice">If the form does not appear, <a href="https://forms.gle/MSyeewcQhgiR56U79" target="_blank" rel="noopener">open the Room-Fit Enquiry Form in a new tab</a>.</p>
+    </section>
   </main>
 
   <footer>
@@ -235,37 +151,7 @@
   </footer>
 
   <script>
-    document.getElementById("roomForm").addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      if (!this.reportValidity()) return;
-
-      const fields = [
-        ["Customer", "name"],
-        ["WhatsApp", "phone"],
-        ["Room type", "room"],
-        ["Length (feet)", "length"],
-        ["Width (feet)", "width"],
-        ["Furniture needed", "furniture"],
-        ["Preferred style", "style"],
-        ["Budget", "budget"],
-        ["Location", "location"],
-        ["Additional details", "notes"]
-      ];
-
-      const summary = fields.map(([label, id]) => {
-        const value = document.getElementById(id).value.trim() || "Not provided";
-        return "<p><strong>" + label + ":</strong> " +
-          value.replace(/[&<>"']/g, char => ({
-            "&": "&amp;", "<": "&lt;", ">": "&gt;",
-            '"': "&quot;", "'": "&#39;"
-          })[char]) + "</p>";
-      }).join("");
-
-      document.getElementById("summary").innerHTML = summary;
-      document.getElementById("preview").style.display = "block";
-      document.getElementById("preview").scrollIntoView({ behavior: "smooth" });
-    });
+    // The live Google Form handles validation and response submission.
   </script>
 </body>
 </html>
