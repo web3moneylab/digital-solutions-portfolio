@@ -3,7 +3,7 @@
 // Add a NEW, protected Make webhook URL here after it has been regenerated.
 // Do not reuse the webhook URL previously shared in chat.
 // The form stays in demo mode until this value is configured.
-const MAKE_WEBHOOK_URL = "";
+const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/w8x5fmn1cui5tmxocb3bbqy3zhjyh22r";
 
 console.log("Savanna Bites website loaded successfully.");
 
