@@ -1,9 +1,8 @@
 // SAVANNA BITES - WEBSITE FUNCTIONALITY
 
-// Add a NEW, protected Make webhook URL here after it has been regenerated.
-// Do not reuse the webhook URL previously shared in chat.
-// The form stays in demo mode until this value is configured.
-const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/w8x5fmn1cui5tmxocb3bbqy3zhjyh22r";
+// Public website endpoint for the Cloudflare Worker.
+// The Make webhook URL should remain stored privately as a Worker secret.
+const MAKE_WEBHOOK_URL = "https://savanna-bites-secure-api.cryptomoneywebid.workers.dev/";
 
 console.log("Savanna Bites website loaded successfully.");
 
