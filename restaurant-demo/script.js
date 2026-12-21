@@ -30,6 +30,20 @@ const estimateElement = document.getElementById("order-estimate");
 const statusElement = document.getElementById("inquiry-status");
 const submitButton = document.getElementById("inquiry-submit");
 
+// Reuse the same ID if a visitor retries after a network error or page refresh.
+const SUBMISSION_ID_KEY = "savanna_bites_submission_id";
+
+function getSubmissionId() {
+    let id = sessionStorage.getItem(SUBMISSION_ID_KEY);
+    if (!id) {
+        id = (window.crypto && typeof window.crypto.randomUUID === "function")
+            ? window.crypto.randomUUID()
+            : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+        sessionStorage.setItem(SUBMISSION_ID_KEY, id);
+    }
+    return id;
+}
+
 function getSelectedUnitPrice() {
     const selectedOption = productField ? productField.selectedOptions[0] : null;
     return selectedOption ? Number(selectedOption.dataset.price || 0) : 0;
@@ -74,6 +88,7 @@ if (inquiryForm) {
         }
 
         const payload = {
+            submission_id: getSubmissionId(),
             source: "Savanna Bites website",
             customer_name: String(formData.get("customer_name") || "").trim(),
             phone: String(formData.get("phone") || "").trim(),
@@ -103,6 +118,7 @@ if (inquiryForm) {
             }
 
             statusElement.textContent = "Thank you! Your enquiry has been sent.";
+            sessionStorage.removeItem(SUBMISSION_ID_KEY);
             inquiryForm.reset();
             updateOrderEstimate();
         } catch (error) {
