@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A customizable website starter for restaurants, bakeries, cafés, shops and service businesses.">
+  <meta name="theme-color" content="#10251f">
+  <title>Your Business | DigiNexa Starter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" id="brand-name">Your Business</a>
+      <nav aria-label="Main navigation">
+        <a href="#offerings">What we offer</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta" href="#inquiry">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="business-type">SMALL BUSINESS</p>
+          <h1 id="hero-title">Discover something you'll love.</h1>
+          <p class="hero-text" id="hero-text">A welcoming introduction to your business goes here.</p>
+          <a class="button button-primary" href="#offerings">Explore our offerings</a>
+        </div>
+        <div class="hero-art" role="img" aria-label="A welcoming business workspace">
+          <div class="hero-stamp"><span>LOCAL</span><strong>GOOD<br>THINGS</strong><span>MADE WITH CARE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section offerings" id="offerings">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">EXPLORE</p><h2>Our popular offerings</h2></div>
+          <p>Showcase your products or services with clear descriptions and prices.</p>
+        </div>
+        <div class="item-grid" id="item-grid"></div>
+        <p class="small-note">Sample content: replace all items, images and prices in config.js before publishing.</p>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="wrap about-grid">
+        <div><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good service starts with a warm welcome.</h2></div>
+        <div><p id="about-copy">Use this section to introduce your business, your values and the people behind it. Keep it genuine and customer-focused.</p><a href="#contact" class="text-link">Contact our team <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="section inquiry-section" id="inquiry">
+      <div class="wrap inquiry-grid">
+        <div class="inquiry-intro"><p class="eyebrow">LET'S GET STARTED</p><h2 id="form-heading">Make an enquiry or place an order</h2><p id="form-intro">Choose an item, tell us what you need and we'll get back to you.</p><div class="contact-mini"><span>Prefer WhatsApp?</span><a id="whatsapp-link" href="https://wa.me/2348000000000">Chat with us</a></div></div>
+        <form id="inquiry-form" class="inquiry-form">
+          <label for="customer-name">Your name</label><input id="customer-name" name="customer_name" autocomplete="name" maxlength="100" required>
+          <div class="field-row"><div><label for="customer-phone">Phone / WhatsApp</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required></div><div><label for="customer-email">Email (optional)</label><input id="customer-email" name="email" type="email" autocomplete="email" maxlength="150"></div></div>
+          <label for="selected-item">Product or service</label><select id="selected-item" name="item" required><option value="">Choose an item</option></select>
+          <label for="quantity">Quantity</label><input id="quantity" name="quantity" type="number" min="1" max="1000" value="1" required>
+          <p class="estimate" id="estimate">Estimated total: —</p>
+          <label for="customer-notes">Additional details (optional)</label><textarea id="customer-notes" name="notes" rows="4" maxlength="1000" placeholder="Tell us any preferences or questions."></textarea>
+          <div class="trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="button button-dark" id="submit-button" type="submit">Send enquiry</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="small-note">An estimate is not a final invoice. The business will confirm availability, delivery and final pricing.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-inner"><div><p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p><h2>Let's talk about what you need.</h2><p id="business-location">Your business location</p></div><div class="contact-links"><a id="contact-whatsapp" href="https://wa.me/2348000000000">WhatsApp</a><a id="contact-email" href="mailto:hello@example.com">Email us</a></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span id="footer-business">Your Business</span><span>Website starter by DigiNexa</span><span>© <span id="year"></span></span></div></footer>
+</body>
+</html>
