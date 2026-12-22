@@ -22,6 +22,8 @@ A reusable, mobile-friendly website starter for restaurants, bakeries, cafés, r
 
 ## Enquiry automation
 
+See [`cloudflare-worker/SETUP.md`](cloudflare-worker/SETUP.md) for the buyer-owned Cloudflare Worker template and deployment instructions. The Worker source is in [`cloudflare-worker/worker.js`](cloudflare-worker/worker.js).
+
 The website intentionally ships with `secureEndpoint: ""`. Do not paste a Make webhook URL or secret key into public website files.
 
 To enable automated enquiries, deploy a buyer-specific Cloudflare Worker that:
