@@ -18,7 +18,7 @@ window.BUSINESS_CONFIG = {
   formIntro: "Choose an item, tell us what you need and we'll get back to you.",
   // Add, remove or edit items. Use numeric prices without currency symbols.
   items: [
-    { name: "Signature item", description: "Add a short description of this product or service.", price: 5000, category: "Popular", image: "https://images.unsplash.com/photo-149 commerce?w=900" },
+    { name: "Signature item", description: "Add a short description of this product or service.", price: 5000, category: "Popular", image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900" },
     { name: "Customer favourite", description: "Describe the value customers can expect.", price: 7500, category: "Featured", image: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900" },
     { name: "Special offer", description: "Use this space to highlight another item.", price: 3500, category: "Special", image: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900" }
   ],
