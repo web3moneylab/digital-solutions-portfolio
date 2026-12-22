@@ -95,7 +95,7 @@
     const storageKey = "diginexa_submission_id";
     let submissionId = sessionStorage.getItem(storageKey);
     if (!submissionId) {
-      submissionId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+      submissionId = (window.crypto && typeof window.crypto.randomUUID === "function") ? window.crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
       sessionStorage.setItem(storageKey, submissionId);
     }
     const payload = {
