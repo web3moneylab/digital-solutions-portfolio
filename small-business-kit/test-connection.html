@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DigiNexa Kit — Connection Test</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:640px;margin:40px auto;padding:20px;background:#f5f3eb;color:#18352b}
+button{background:#176b4a;color:white;border:0;border-radius:8px;padding:14px 20px;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:14px;border-radius:8px}
+</style>
+</head>
+<body>
+<h1>DigiNexa Kit connection test</h1>
+<p>This temporary page sends one clearly labelled dummy enquiry to the separate DigiNexa test Worker. It does not use Savanna Bites.</p>
+<button id="send">Send test enquiry</button>
+<p id="status" role="status">Ready.</p>
+<pre id="result"></pre>
+<script>
+const endpoint = "https://diginexa-kit-test-api.cryptomoneywebid.workers.dev/";
+document.getElementById("send").addEventListener("click", async () => {
+ const button = document.getElementById("send");
+ const status = document.getElementById("status");
+ const result = document.getElementById("result");
+ button.disabled = true;
+ status.textContent = "Sending test…";
+ const payload = {
+  submission_id: "diginexa-test-20261223-0001",
+  source: "DigiNexa Kit test page",
+  business_name: "DigiNexa Test Business",
+  business_type: "Test",
+  customer_name: "DigiNexa Test",
+  phone: "08000000000",
+  email: "test@example.com",
+  item: "Test Item",
+  quantity: 1,
+  unit_price: 100,
+  total_estimate: 100,
+  currency: "NGN",
+  notes: "Automated integration test only. No customer enquiry.",
+  submitted_at: new Date().toISOString()
+ };
+ try {
+  const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const body = await response.text();
+  status.textContent = "HTTP " + response.status;
+  result.textContent = body;
+ } catch (error) {
+  status.textContent = "Request failed";
+  result.textContent = String(error);
+ } finally {
+  button.disabled = false;
+ }
+});
+</script>
+</body>
+</html>
