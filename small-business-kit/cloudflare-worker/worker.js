@@ -141,6 +141,30 @@ export default {
       submitted_at: cleanText(incoming.submitted_at, 40)
     };
 
+    if (!env.DB) {
+      console.error(JSON.stringify({ event: "configuration_error", reason: "D1 binding DB missing" }));
+      return json({ success: false, error: "Service is not configured" }, 503, origin);
+    }
+
+    // Atomically reserve the ID. The primary key prevents concurrent duplicates.
+    let reservation;
+    try {
+      reservation = await env.DB
+        .prepare("INSERT OR IGNORE INTO processed_submissions (submission_id) VALUES (?)")
+        .bind(payload.submission_id)
+        .run();
+    } catch (error) {
+      console.error(JSON.stringify({
+        event: "deduplication_store_error",
+        message: error instanceof Error ? error.message : "Unknown error"
+      }));
+      return json({ success: false, error: "Enquiry service temporarily unavailable" }, 503, origin);
+    }
+
+    if (!reservation.meta || reservation.meta.changes !== 1) {
+      return json({ success: true, message: "Enquiry already received", duplicate: true }, 200, origin);
+    }
+
     try {
       const upstream = await fetch(env.MAKE_WEBHOOK_URL, {
         method: "POST",
@@ -150,6 +174,11 @@ export default {
       });
 
       if (!upstream.ok) {
+        // A definite upstream rejection releases the ID so the visitor can retry.
+        await env.DB
+          .prepare("DELETE FROM processed_submissions WHERE submission_id = ?")
+          .bind(payload.submission_id)
+          .run();
         console.error(JSON.stringify({ event: "make_forward_failed", status: upstream.status }));
         return json({ success: false, error: "Enquiry could not be forwarded" }, 502, origin);
       }
@@ -157,11 +186,12 @@ export default {
       console.log(JSON.stringify({ event: "enquiry_forwarded", submission_id: payload.submission_id }));
       return json({ success: true, message: "Enquiry received" }, 200, origin);
     } catch (error) {
+      // Keep the reservation after an ambiguous network failure to avoid duplicate forwarding.
       console.error(JSON.stringify({
         event: "make_forward_error",
         message: error instanceof Error ? error.message : "Unknown error"
       }));
-      return json({ success: false, error: "Enquiry service temporarily unavailable" }, 502, origin);
+      return json({ success: false, error: "Enquiry status could not be confirmed. Please contact the business before retrying." }, 502, origin);
     }
   }
 };
