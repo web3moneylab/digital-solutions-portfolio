@@ -2,12 +2,15 @@
 
 A reusable, mobile-friendly website starter for restaurants, bakeries, cafés, retail shops, salons and other small businesses.
 
-## What's in this folder
+## What's included
 
 - `index.html` — website structure and content sections.
 - `style.css` — responsive visual design.
 - `config.js` — business name, category, contact details, currency and catalogue items.
 - `script.js` — renders the catalogue, calculates estimates and submits enquiries to a configured secure endpoint.
+- `cloudflare-worker/` — buyer-deployed secure enquiry API template and setup guide.
+- `MAKE-SETUP.md` — buyer-owned Make scenario instructions.
+- `INSTALLATION-GUIDE.md` — end-to-end setup checklist for buyers.
 
 ## Quick customization
 
@@ -22,18 +25,13 @@ A reusable, mobile-friendly website starter for restaurants, bakeries, cafés, r
 
 ## Enquiry automation
 
-See [`cloudflare-worker/SETUP.md`](cloudflare-worker/SETUP.md) for the buyer-owned Cloudflare Worker template and deployment instructions. The Worker source is in [`cloudflare-worker/worker.js`](cloudflare-worker/worker.js). Follow [`MAKE-SETUP.md`](MAKE-SETUP.md) to configure the buyer's own Make scenario, Data Store, Google Sheet and Gmail notification.
+Read `INSTALLATION-GUIDE.md` first. It links to the buyer-owned Cloudflare Worker instructions in `cloudflare-worker/SETUP.md` and Make setup in `MAKE-SETUP.md`.
 
 The website intentionally ships with `secureEndpoint: ""`. Do not paste a Make webhook URL or secret key into public website files.
 
-To enable automated enquiries, deploy a buyer-specific Cloudflare Worker that:
-- accepts requests only from the buyer's published website origin;
-- validates and limits incoming fields;
-- keeps the Make webhook URL in a Worker secret;
-- forwards the validated enquiry to the buyer's Make custom webhook;
-- returns appropriate CORS and HTTP responses.
+Each buyer deploys their own Cloudflare Worker, creates their own D1 database, Make webhook and scenario, and connects their own Google Sheet and Gmail account. The Worker uses D1 for atomic duplicate-submission protection; **a Make Data Store is not required**.
 
-The buyer then creates their own Make scenario and connects their own Google Sheets and email accounts. Never reuse DigiNexa's production webhook, Worker secret, datastore or connected accounts for a customer's installation.
+Never reuse DigiNexa's test or production integrations, Savanna Bites resources, Worker secrets, webhook URLs, D1 databases or connected accounts for a customer's installation.
 
 ## Important launch checklist
 
