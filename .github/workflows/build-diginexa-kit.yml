@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   package:
@@ -18,6 +18,18 @@ jobs:
           zip -r DigiNexa-Small-Business-Website-Automation-Kit.zip small-business-kit \
             -x "small-business-kit/test-connection.html" \
                "*/.DS_Store"
+
+      - name: Publish customer ZIP to repository downloads
+        run: |
+          mkdir -p downloads
+          cp DigiNexa-Small-Business-Website-Automation-Kit.zip downloads/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/DigiNexa-Small-Business-Website-Automation-Kit.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish DigiNexa kit download package"
+            git push
+          fi
 
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
