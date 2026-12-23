@@ -10,9 +10,10 @@ This is a starter integration for a buyer's own website and their own Make accou
 ## Before deployment
 
 The buyer needs:
-1. A Cloudflare account.
+1. A Cloudflare account with Workers and D1 available.
 2. A Make account and a custom webhook created in their own scenario.
 3. The exact public website origin (for example `https://example.com`). If using GitHub Pages, use the exact project-site origin shown in the browser address bar.
+4. A D1 database for submission IDs. The Worker uses this database to prevent the same ID from being forwarded twice.
 
 ## Deploy in Cloudflare
 
@@ -21,10 +22,23 @@ The buyer needs:
 3. Give it a unique name, such as `business-enquiry-api`.
 4. Open the Worker editor and replace the starter code with the complete contents of `worker.js`.
 5. Save and deploy.
-6. In the Worker settings, add a plain-text variable named `ALLOWED_ORIGINS`. Set its value to the exact website origin, without a trailing slash. Multiple origins may be separated by commas.
-7. Add a Worker secret named `MAKE_WEBHOOK_URL` and paste the buyer's own Make custom webhook URL into the secret value. Do not add this URL to GitHub or the website's `config.js`.
-8. Save the settings and redeploy if Cloudflare prompts you to do so.
-9. Copy the deployed Worker URL.
+6. In **Storage & Databases → D1 SQL Database**, create a database named for the business.
+7. Open the database's console and run this SQL once:
+
+   ```sql
+   CREATE TABLE IF NOT EXISTS processed_submissions (
+     submission_id TEXT PRIMARY KEY,
+     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+   );
+   ```
+
+8. Open the Worker **Settings → Bindings** and add a **D1 database** binding:
+   - Variable name: `DB`
+   - Database: select the database created in step 6.
+9. Add a plain-text variable named `ALLOWED_ORIGINS`. Set its value to the exact website origin, without a trailing slash. Multiple origins may be separated by commas.
+10. Add a Worker secret named `MAKE_WEBHOOK_URL` and paste the buyer's own Make custom webhook URL into the secret value. Do not add this URL to GitHub or the website's `config.js`.
+11. Save the settings and deploy the updated Worker code.
+12. Copy the deployed Worker URL.
 
 ## Connect the website
 
@@ -38,12 +52,9 @@ The buyer needs:
 
 The Make scenario must:
 1. Receive the JSON custom webhook.
-2. Check `submission_id` against a buyer-owned Data Store before any downstream actions.
-3. If the ID already exists, stop the route and do not create a second row or send another email.
-4. If it is new, save the ID, then add the enquiry to the buyer's Google Sheet and send the buyer's notification.
-5. Return a successful webhook response only after the scenario has accepted the enquiry.
+2. Add the enquiry to the buyer's Google Sheet and send the buyer's notification.
 
-Use a separate Data Store and Google Sheet for each business installation. Do not share customer data between buyers.
+The Worker atomically reserves each `submission_id` in the buyer's D1 database before forwarding it. A repeated ID is acknowledged as already received and is not forwarded to Make again. Each business installation must use its own D1 database, Make webhook, Google Sheet and Gmail connection. Do not share customer data between buyers.
 
 ## Test checklist
 
@@ -52,7 +63,7 @@ Use a separate Data Store and Google Sheet for each business installation. Do no
 - A GET request is rejected.
 - Invalid JSON and invalid fields are rejected.
 - A valid enquiry reaches the buyer's Make scenario.
-- Repeating the same `submission_id` does not create another row or email (this duplicate check is performed by the Make scenario).
+- Repeating the same `submission_id` returns an already-received response and does not create another row or email (this duplicate check is enforced by the Worker's D1 binding).
 - If Make is unavailable, the website displays its WhatsApp fallback.
 
 ## Security notes and limitations
@@ -61,7 +72,8 @@ Use a separate Data Store and Google Sheet for each business installation. Do no
 - The Worker uses an exact origin allowlist, checks the HTTP method and content type, limits request size, validates expected fields, and forwards only approved fields.
 - CORS is a browser control, not authentication. It does not stop a script or command-line client from calling a public Worker directly.
 - This starter does not include a per-IP rate limit or Turnstile bot challenge. Add Cloudflare Turnstile with server-side Siteverify and an appropriate abuse-control/rate-limit layer before high-volume or high-risk production use.
-- The Worker does not independently guarantee idempotency. Duplicate protection depends on the Make Data Store check described above.
+- D1's unique primary key provides atomic duplicate-ID reservation, including concurrent requests. If the Worker cannot confirm whether Make accepted a request because the network failed, it keeps the ID reserved to avoid accidentally forwarding a duplicate; the business should check its Make history before manually retrying that enquiry.
+- Set a retention period for `processed_submissions` records. Do not delete recent IDs while their corresponding enquiries may be retried.
 - Do not collect payment-card details or sensitive personal information through this form.
 - Add a clear privacy notice and set a data-retention period for enquiries.
 
