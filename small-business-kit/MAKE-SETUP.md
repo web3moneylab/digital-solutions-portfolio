@@ -1,49 +1,39 @@
 # DigiNexa Kit — Make.com automation setup
 
-Each buyer must build this scenario inside their own Make account and connect their own Google Sheets and Gmail accounts. Never reuse DigiNexa's or another customer's connections, Data Store, webhook or spreadsheet.
+Each buyer builds this scenario inside their own Make account and connects their own Google Sheets and Gmail accounts. Never reuse DigiNexa's or another customer's connections, webhook or spreadsheet.
 
 ## Scenario overview
 
-`Custom Webhook → Check Data Store → Duplicate? → Stop OR Save ID → Google Sheets row → Gmail notification`
+`Custom Webhook → Google Sheets: Add a Row → Gmail: Send an Email`
 
-The Cloudflare Worker forwards only validated enquiry fields. Make is responsible for duplicate suppression and business notifications.
+The buyer's Cloudflare Worker validates the enquiry and uses the buyer's D1 database to reserve each `submission_id` exactly once before forwarding it to Make. **Do not add a Make Data Store duplicate-check module**; D1 already handles duplicate protection, including concurrent submissions.
 
-## 1. Create a buyer-owned Data Store
+## 1. Create a buyer-owned custom webhook
 
-Create a Data Store named for the business, for example `business_enquiries_dedupe`.
+1. Sign in to the buyer's Make account.
+2. Create a new scenario.
+3. Add **Webhooks → Custom webhook** as the first module.
+4. Create a new webhook and give it a clear name, such as `Website enquiries`.
+5. Copy the generated webhook URL. Add it to the buyer's Cloudflare Worker as the secret `MAKE_WEBHOOK_URL`. Never put this URL in public website files or share it with other buyers.
+6. Keep the scenario ready to receive a test request.
 
-Use the website's `submission_id` as the record key. Store at least:
-- `submission_id`
-- `received_at`
-- `customer_name`
+## 2. Capture a sample enquiry
 
-Do not store more customer information than the business needs for duplicate detection.
+1. Open the buyer's published website after the Cloudflare Worker is configured.
+2. Submit a clearly marked test enquiry.
+3. In Make, confirm the Custom Webhook module receives the payload and exposes the fields for mapping.
 
-## 2. Create the scenario
+## 3. Add Google Sheets — Add a Row
 
-1. Create a new scenario.
-2. Add **Webhooks → Custom webhook** as the trigger.
-3. Create a new webhook and copy its URL. This URL belongs in the buyer's Cloudflare Worker secret named `MAKE_WEBHOOK_URL`, never in public website code.
-4. Send a test enquiry from the buyer's published website so Make learns the payload fields.
-5. Add the Data Store existence-check module. Check for a record whose key is the incoming `submission_id`.
-6. Add a router with two mutually exclusive routes:
-   - **Duplicate route:** the Data Store says the key already exists. End this route without adding a Sheet row or sending email.
-   - **New enquiry route:** the key does not exist. Continue below.
-7. On the new-enquiry route, add the Data Store record using `submission_id` as its key before downstream notifications.
-8. Add **Google Sheets → Add a Row** and map the fields listed below.
-9. Add **Gmail → Send an Email** to notify the business owner. Use the buyer's own Gmail connection and recipient address.
-10. Save the scenario and test both a new enquiry and a repeat of the same submission.
-
-If the scenario offers a sequential-processing setting, enable it to reduce the chance of two simultaneous deliveries passing the existence check before either record is saved. The Data Store check is still the scenario's duplicate guard; do not describe it as a mathematically atomic lock.
-
-## 3. Suggested Google Sheet columns
-
-Create a sheet named `Enquiries` with these columns:
+1. Add **Google Sheets → Add a Row** after the webhook.
+2. Connect the buyer's own Google account.
+3. Create or select a spreadsheet named for the business, with a tab such as `Enquiries`.
+4. Add these columns in this order, then map the matching webhook fields:
 
 | Column | Webhook field |
 |---|---|
-| Received at | `submitted_at` |
 | Submission ID | `submission_id` |
+| Received at | `submitted_at` |
 | Business | `business_name` |
 | Business type | `business_type` |
 | Customer name | `customer_name` |
@@ -57,30 +47,31 @@ Create a sheet named `Enquiries` with these columns:
 | Notes | `notes` |
 | Source | `source` |
 
-Format the estimated total and unit price as numbers/currency in the sheet. Confirm the currency with the business owner.
+Format price and total columns as numbers or currency in the sheet. Confirm the correct currency with the business owner.
 
-## 4. Suggested owner notification
+## 4. Add Gmail — Send an Email
 
-Subject: `New website enquiry — {{business_name}}`
+1. Add **Gmail → Send an Email** after Google Sheets.
+2. Connect the buyer's own Gmail account.
+3. Set the recipient to the business owner's intended notification address.
+4. Suggested subject: `New website enquiry — {{business_name}}`.
+5. Include customer name, phone, email, requested item/service, quantity, estimated total, notes and submission time.
+6. Keep the message factual: an enquiry is not necessarily a confirmed or paid order.
 
-Include customer name, phone, email, requested item/service, quantity, estimated total, notes and submission time. Keep the message factual; do not imply that an enquiry is a paid order.
+## 5. Save and test
 
-## 5. Testing
-
-Use a clearly marked test enquiry and check:
-
-- A new submission creates exactly one Data Store record.
-- The same `submission_id` sent again follows the duplicate route.
-- A duplicate does not create another Sheet row or send another owner email.
-- A new `submission_id` creates a new row and notification.
-- If Make is unavailable, the website displays the WhatsApp fallback.
-- The Worker returns success only when the Make webhook accepts the request.
-
-Delete test customer data after testing, according to the business's retention policy.
+1. Save the scenario.
+2. Turn it on when ready to receive live enquiries.
+3. Submit a new test enquiry and confirm it creates one Sheet row and one email.
+4. Submit the exact same `submission_id` again. The Worker should respond that the enquiry was already received; the duplicate must not reach Make.
+5. Submit a new enquiry with a new ID and confirm it creates a new row and email.
+6. Review Make execution history if a step fails.
 
 ## Important notes
 
-- The website's browser session reuses the same submission ID if a visitor retries after an uncertain network result. A successful response clears it.
-- This prevents ordinary retries from creating multiple records when the Make duplicate check is configured correctly.
-- Make webhook delivery and external email/Sheets actions can fail independently. Review failed executions and retry carefully; do not blindly replay a run after downstream actions may already have happened.
+- The Worker must have its own D1 database binding named `DB` and the `processed_submissions` table described in `cloudflare-worker/SETUP.md`.
+- D1's unique primary key provides atomic duplicate-ID reservation before forwarding to Make.
+- If Make is unavailable, the Worker reports a forwarding failure and the website can offer its WhatsApp fallback. If the network outcome is ambiguous, the Worker retains the ID to avoid an accidental duplicate; check Make execution history before manually retrying.
+- Make's Google Sheets and Gmail actions can fail independently. Review failed executions carefully before replaying them.
 - The buyer is responsible for privacy notices, lawful collection, access control and retention of customer enquiries.
+- Do not collect payment-card details or sensitive personal information through this form.
