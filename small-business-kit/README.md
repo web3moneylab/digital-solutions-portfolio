@@ -11,6 +11,7 @@ A reusable, mobile-friendly website starter for restaurants, bakeries, cafés, r
 - `cloudflare-worker/` — buyer-deployed secure enquiry API template and setup guide.
 - `MAKE-SETUP.md` — buyer-owned Make scenario instructions.
 - `INSTALLATION-GUIDE.md` — end-to-end setup checklist for buyers.
+- `PRODUCT-OVERVIEW.md` — buyer-facing explanation of features, requirements and limitations.
 
 ## Quick customization
 
