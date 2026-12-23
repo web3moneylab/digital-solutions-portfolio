@@ -1,0 +1,28 @@
+name: Build DigiNexa Kit Download
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create customer ZIP
+        run: |
+          zip -r DigiNexa-Small-Business-Website-Automation-Kit.zip small-business-kit \
+            -x "small-business-kit/test-connection.html" \
+               "*/.DS_Store"
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DigiNexa-Small-Business-Website-Automation-Kit
+          path: DigiNexa-Small-Business-Website-Automation-Kit.zip
+          if-no-files-found: error
+          retention-days: 30
