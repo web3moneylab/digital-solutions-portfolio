@@ -15,14 +15,16 @@ Designed to be adapted for:
 ## What you receive
 
 - Responsive website template (HTML, CSS and JavaScript).
-- Business configuration file for name, category, colours/content, contacts, currency and catalogue.
+- Four ready-to-customize business presets: restaurant, bakery, café, and retail/salon.
+- Business configuration file for name, category, contact details, currency and catalogue.
 - Product/service catalogue with prices and estimate calculations.
 - Customer enquiry form with WhatsApp fallback.
 - Cloudflare Worker source code for secure enquiry forwarding.
-- Cloudflare D1 setup guide for duplicate-submission protection.
+- Cloudflare D1 setup guide for atomic duplicate-submission protection.
 - Make.com setup guide.
 - Google Sheets and Gmail field-mapping instructions.
-- Buyer installation guide and testing checklist.
+- Buyer installation guide, troubleshooting instructions, and testing checklist.
+- Customer handover checklist for client setup, approval and launch.
 
 ## How the workflow works
 
