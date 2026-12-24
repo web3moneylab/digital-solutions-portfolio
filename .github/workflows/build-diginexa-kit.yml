@@ -2,6 +2,10 @@ name: Build DigiNexa Kit Download
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "small-business-kit/**"
+      - ".github/workflows/build-diginexa-kit.yml"
 
 permissions:
   contents: write
