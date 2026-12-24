@@ -13,17 +13,24 @@ This guide helps you customize the website and connect your own enquiry workflow
 
 You will create separate resources for your business. Do not use DigiNexa's test resources or another customer's accounts, webhook URLs, secrets, database or spreadsheet.
 
-## Step 1 — Customize the website
+## Step 1 — Choose a business preset and customize the website
 
-1. Open `config.js`.
-2. Replace the sample business name, business type, tagline and hero text.
-3. Replace the sample WhatsApp number with your own number in international format, digits only. For Nigeria, use the country code `234` and omit the leading zero.
-4. Update the business email and location.
-5. Replace every sample catalogue item with your own products or services, descriptions and prices.
-6. Replace sample image URLs with images you own or are licensed to use.
-7. Set the correct currency and locale.
-8. Check the About and contact content in the website files.
-9. Preview the site on a phone. Confirm that names, prices, images and contact links are correct.
+The kit includes four starter configurations in the `presets/` folder:
+- `restaurant.js`
+- `bakery.js`
+- `cafe.js`
+- `retail-salon.js`
+
+Read `FOUR-BUSINESS-PRESETS.md`. Copy the configuration block from the closest preset into `config.js`, then customize it. You can also edit `config.js` directly.
+
+1. Replace the sample business name, business type, tagline and hero text.
+2. Replace the sample WhatsApp number with your own number in international format, digits only. For Nigeria, use the country code `234` and omit the leading zero.
+3. Update the business email and location.
+4. Replace every sample catalogue item with your own products or services, descriptions and prices.
+5. Replace sample image URLs with images you own or are licensed to use.
+6. Set the correct currency and locale.
+7. Check the About and contact content in the website files.
+8. Preview the site on a phone. Confirm that names, prices, images and contact links are correct.
 
 **Important:** The website initially has an empty `secureEndpoint`. This is intentional. Online enquiries will not be connected until you complete the next steps. The WhatsApp fallback remains available.
 
@@ -85,6 +92,7 @@ The Cloudflare Worker uses D1 to block duplicate submission IDs before they reac
 
 ## Troubleshooting
 
+See `TROUBLESHOOTING.md` for a symptom-by-symptom checklist. Common checks:
 - **WhatsApp fallback appears:** confirm `secureEndpoint` contains your deployed Worker URL and republish the site.
 - **403 origin error:** check `ALLOWED_ORIGINS` exactly matches your website origin, including `https://` and the hostname, with no page path or trailing slash.
 - **Worker says service is not configured:** confirm the `MAKE_WEBHOOK_URL` secret exists in your Worker settings.
@@ -101,6 +109,10 @@ The Cloudflare Worker uses D1 to block duplicate submission IDs before they reac
 - Restrict access to your Sheet and Gmail account. Delete test enquiries when no longer needed.
 - Do not collect payment-card details or sensitive personal information through this enquiry form.
 - The kit is a website and enquiry starter, not a hosted ordering platform, payment processor, or guaranteed anti-spam service. Payment integration and advanced security hardening are separate work.
+
+## Customer handover
+
+When installing for a client, complete `CUSTOMER-HANDOVER-CHECKLIST.md` and confirm the client approves the content, account ownership, privacy arrangements and test results.
 
 ## Getting help
 
